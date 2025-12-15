@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hi Anton!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS STYLES --- */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            /* Soft Cream fallback and main background image */
+            background-color: #FDFCF0; /* Soft Cream */
+            background-image: url('https://i.pinimg.com/736x/ca/82/d1/ca82d1a0d36465a4818dfdad0491ce31.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            color: #4A4A4A;
+            height: 100dvh; 
+            width: 100vw;
+            overflow: auto; /* Allow scroll for the letter pad */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            touch-action: manipulation; 
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 500px; /* Slightly wider for the letter pad */
+            position: relative;
+            z-index: 10;
+            padding: 20px 0; /* Padding for mobile scroll */
+            /* Make the content stand out against the background */
+            background-color: rgba(255,255,255,0.92);
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #586F6B;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        /* --- Page 2 Image Styling (Unchanged) --- */
+        .photo-frame {
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transform: rotate(-2deg);
+            margin: 20px auto;
+            width: 100%;
+            max-height: 50vh;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-frame:active {
+            transform: rotate(0deg) scale(0.98);
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: 2px;
+            display: block;
+        }
+
+        /* --- Button Styling (Unchanged) --- */
+        button {
+            background-color: #A3B18A;
+            color: white;
+            border: none;
+            padding: 16px 0;
+            width: 100%;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            transition: transform 0.1s ease;
+            box-shadow: 0 4px 10px rgba(163, 177, 138, 0.4);
+            -webkit-tap-highlight-color: transparent;
+            margin-top: 15px; /* Added margin here */
+        }
+
+        button:active {
+            transform: scale(0.95);
+            background-color: #586F6B;
+        }
+
+        /* --- Page Transitions (Unchanged) --- */
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease forwards;
+            padding-bottom: 50px; /* Space for typing on mobile */
+        }
+
+        .active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- NEW: Letter Pad Styles for Page 3 --- */
+        #letter-area {
+            width: 100%;
+            min-height: 250px;
+            padding: 15px;
+            border: 1px solid #C4D2C9; /* Light border */
+            border-radius: 8px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.1rem;
+            color: #4A4A4A;
+            resize: vertical; /* Allow vertical resizing on desktop */
+            background-color: white;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+            transition: border-color 0.3s;
+        }
+
+        #letter-area:focus {
+            outline: none;
+            border-color: #A3B18A; /* Sage green focus glow */
+        }
+
+        #confirmation-message {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #586F6B;
+            font-weight: 600;
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="page1" class="page active">
+            <h1>Hi Anton!</h1>
+            <p>Just checking in...</p>
+            <button onclick="goToPage(2)">Hiiii</button>
+        </div>
+
+        <div id="page2" class="page">
+            <h1>THANKS A LOOTTTTTTTT</h1>
+            <p>here's for u, iya lambo kan katanya HAHAHAHA </p>
+            
+            <div class="photo-frame">
+                <img src="https://i.pinimg.com/736x/e7/b0/3f/e7b03f7b7f6c15842ffdadef2dcc6361.jpg
+
+" alt="Special Photo">
+            </div>
+
+            <button onclick="goToPage(3)">wow....</button>
+        </div>
+
+        <div id="page3" class="page">
+            <h1>Write Me a Letter!</h1>
+            <p>Tell me what you think, or just say hi back. No pressure, just for fun :)</p>
+            
+            <textarea id="letter-area" placeholder="Start writing here... (You can scroll and type lots!)"></textarea>
+
+            <button id="submit-btn" onclick="submitLetter()">Send My Thoughts</button>
+
+            <div id="confirmation-message">
+                <p>💌 Received! Thanks for sharing your thoughts, Anton!</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentPage = 1;
+
+        function goToPage(pageNum) {
+            document.getElementById(`page${currentPage}`).classList.remove('active');
+            document.getElementById(`page${pageNum}`).classList.add('active');
+            currentPage = pageNum;
+            
+            // Focus on the letter area when page 3 loads for quick start
+            if (currentPage === 3) {
+                setTimeout(() => {
+                    document.getElementById('letter-area').focus();
+                }, 600); // Wait for transition
+            }
+        }
+
+        function submitLetter() {
+            const letterContent = document.getElementById('letter-area').value;
+            const submitButton = document.getElementById('submit-btn');
+            const confirmation = document.getElementById('confirmation-message');
+
+            // 1. Display the confirmation message
+            confirmation.style.display = 'block';
+
+            // 2. Change the button style and text
+            submitButton.innerText = 'Sent!';
+            submitButton.style.backgroundColor = '#586F6B'; // Darker sage green
+            submitButton.disabled = true;
+
+            // 3. Log the letter content (This is how you get the message!)
+            console.log("--- ANTON'S LETTER RECEIVED ---");
+            console.log(letterContent || "(Anton didn't write anything!)");
+            console.log("---------------------------------");
+            
+            // IMPORTANT: Since you are hosting this yourself, you must ask him
+            // to send you a screenshot of this section if you want to read it,
+            // or you need to view the browser's console (F12 on desktop).
+            // It is not possible to email you the content using simple HTML/JS.
+            
+            alert("Your thoughts have been 'sent'! Check the browser console or ask me for a screenshot! 😉");
+        }
+    </script>
+</body>
+</html>
